@@ -11,10 +11,6 @@
   },
   "news": [
     {
-      "date": "12/2026",
-      "content": "published the site!"
-    },
-    {
       "date": "10/2026",
       "content": "Started building Pulsar, a high-performance CLI lossless file archiver in Go hitting 469 MB/s compression."
     },
