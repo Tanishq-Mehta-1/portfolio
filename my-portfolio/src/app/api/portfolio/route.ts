@@ -44,8 +44,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/src/data/portfolio.json`;
-    const headers = {
+const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/my-portfolio/src/data/portfolio.json`;    const headers = {
       Authorization: `Bearer ${GITHUB_TOKEN}`,
       Accept: "application/vnd.github+json",
       "Content-Type": "application/json",
