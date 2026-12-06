@@ -50,7 +50,7 @@
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Pulsar",
       "featuredInResume": true,
-      "imageUrl": "https://github.com/Tanishq-Mehta-1/Terrain-Generation/blob/main/Terrain%20Generation/Media/snow_after.png?raw=true"
+      "imageUrl": ""
     },
     {
       "title": "SyncPlayer",
@@ -103,7 +103,8 @@
       ],
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Terrain-Generation",
-      "featuredInResume": true
+      "featuredInResume": true,
+      "imageUrl": "https://github.com/Tanishq-Mehta-1/Terrain-Generation/blob/main/Terrain%20Generation/Media/snow_after.png?raw=true"
     },
     {
       "title": "Particles",
