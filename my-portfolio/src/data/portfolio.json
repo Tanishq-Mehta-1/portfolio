@@ -1,0 +1,174 @@
+{
+  "experience": [],
+  "achievements": [],
+  "profile": {
+    "name": "Tanishq Mehta",
+    "role": "Systems Software Engineer, Software Developer, ML Engineer",
+    "tagline": "Building high-performance concurrent systems in Go, GPU-accelerated engines in C++/OpenGL, and efficient Edge-AI models.",
+    "email": "tanishq8mehta20@gmail.com",
+    "linkedin": "linkedin.com/in/tanishq-mehta/",
+    "github": "github.com/Tanishq-Mehta-1"
+  },
+  "news": [
+    {
+      "date": "10/2026",
+      "content": "Started building Pulsar, a high-performance CLI lossless file archiver in Go hitting 469 MB/s compression."
+    },
+    {
+      "date": "08/2026",
+      "content": "Shipped SyncPlayer, a peer-to-peer WebRTC synchronized audio player."
+    }
+  ],
+  "education": [
+    {
+      "institution": "Indian Institute of Information Technology Guwahati",
+      "location": "Guwahati, Assam",
+      "degree": "B.Tech in Computer Science and Engineering; CPI: 9.09",
+      "period": "08/2024 – Present"
+    },
+    {
+      "institution": "Indraprastha Global School",
+      "location": "Noida, UP",
+      "degree": "Senior Secondary (12th): 95.6% | Secondary (10th): 98.8%",
+      "period": "2022 – 2024"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Pulsar",
+      "tech": [
+        "Go",
+        "Concurrency",
+        "Systems Programming"
+      ],
+      "period": "10/2026 – Present",
+      "summary": "High-performance CLI lossless file archiver in Go with custom V1/V2 binary formats, hitting 469 MB/s compression.",
+      "highlights": [
+        "Built a high-performance CLI lossless file archiver in Go featuring custom binary archive formats (V1/V2), chunked Zstandard and DEFLATE compression, metadata serialization, and CRC-32 integrity verification",
+        "Engineered concurrent worker pipelines for parallel compression and extraction; benchmarked on cold-cache datasets, achieving up to 469 MB/s compression (3.3x faster than tar + pigz) and 1,634 MB/s extraction (1.8x faster than tar + zstd)"
+      ],
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Tanishq-Mehta-1/Pulsar",
+      "featuredInResume": true
+    },
+    {
+      "title": "SyncPlayer",
+      "tech": [
+        "React",
+        "TypeScript",
+        "WebRTC",
+        "Socket.io",
+        "Node.js"
+      ],
+      "period": "08/2026 – 08/2026",
+      "summary": "Peer-to-peer synchronized audio player over WebRTC DataChannels with Trickle ICE handshaking.",
+      "highlights": [
+        "Built a peer-to-peer audio player using WebRTC DataChannels and a Node.js/Socket.io signaling server for synchronized playback",
+        "Implemented Trickle ICE handshaking and automatic synchronization of playback state, tracks, and queue metadata across peers"
+      ],
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Tanishq-Mehta-1/SyncPlayer",
+      "featuredInResume": true
+    },
+    {
+      "title": "RL-Based Early-Exit Arrhythmia Model",
+      "tech": [
+        "Python",
+        "PyTorch",
+        "Edge-AI"
+      ],
+      "period": "02/2026 – 05/2026",
+      "summary": "Reinforcement-learning early-exit ECG classification pipeline reducing inference MACs by 16% at 98% accuracy.",
+      "highlights": [
+        "Built an ECG classification pipeline on the MIT-BIH dataset and designed a reinforcement-learning-based early-exit architecture",
+        "Reduced inference MAC operations by 16% while maintaining 98% accuracy; explored federated learning for edge deployment"
+      ],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featuredInResume": true
+    },
+    {
+      "title": "Terrain Generation",
+      "tech": [
+        "C++",
+        "OpenGL",
+        "GLSL"
+      ],
+      "period": "09/2025 – 12/2025",
+      "summary": "GPU-driven terrain engine with Compute Shaders, hardware tessellation, hydraulic erosion, and atmospheric scattering.",
+      "highlights": [
+        "Developed a GPU-driven terrain engine using Compute Shaders for heightmap generation and hardware tessellation for dynamic LOD",
+        "Implemented hydraulic erosion, procedural generation using FBM and Domain Warping, and real-time shadow mapping and atmospheric scattering"
+      ],
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Tanishq-Mehta-1/Terrain-Generation",
+      "featuredInResume": true
+    },
+    {
+      "title": "Particles",
+      "tech": [
+        "C++",
+        "OpenGL",
+        "GLSL"
+      ],
+      "period": "05/2025 – 08/2025",
+      "summary": "Real-time GPU-instanced particle simulator rendering 30,000 particles at 60 FPS with grid-based spatial partitioning.",
+      "highlights": [
+        "Built a real-time particle simulator rendering 30,000 particles at 60 FPS using GPU instancing",
+        "Implemented grid-based spatial partitioning for collision detection and used RenderDoc for GPU profiling and optimization"
+      ],
+      "demoUrl": "https://your-live-demo-link.com",
+      "repoUrl": "https://github.com/Tanishq-Mehta-1/Particles",
+      "featuredInResume": true
+    }
+  ],
+  "skills": {
+    "Languages": [
+      "C",
+      "C++",
+      "Go",
+      "Python",
+      "Java",
+      "SQL",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "Frameworks / Libraries": [
+      "OpenGL",
+      "GLSL",
+      "PyTorch",
+      "Scikit-Learn",
+      "NumPy",
+      "Pandas",
+      "React",
+      "ImGui",
+      "Node.js"
+    ],
+    "Systems / Technologies": [
+      "Concurrency",
+      "Multithreading",
+      "GPU Programming",
+      "WebRTC",
+      "Socket.io",
+      "REST APIs",
+      "Binary File Formats"
+    ],
+    "Developer Tools": [
+      "Git",
+      "GitHub",
+      "Linux",
+      "CMake",
+      "AWS",
+      "VS Code",
+      "RenderDoc"
+    ],
+    "Core Concepts": [
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "Operating Systems",
+      "DBMS",
+      "Computer Networks",
+      "Parallel Computing"
+    ]
+  }
+}
