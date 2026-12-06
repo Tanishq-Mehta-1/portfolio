@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   },
 });
 
-export type PortfolioData = typeof portfolioData & {
+export type PortfolioData = Omit<typeof portfolioData, "experience" | "achievements"> & {
   experience?: Array<{
     company: string;
     role: string;

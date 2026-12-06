@@ -14,10 +14,10 @@ export default function AdminDashboard() {
   const [authError, setAuthError] = useState("");
   const [verifying, setVerifying] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>("projects");
-  const [data, setData] = useState<any>({
-    experience: [],
-    achievements: [],
+ const [data, setData] = useState<any>({
     ...initialData,
+    experience: initialData.experience || [],
+    achievements: initialData.achievements || [],
   });
   const [status, setStatus] = useState<{ type: "idle" | "saving" | "ok" | "err"; msg?: string }>({
     type: "idle",
@@ -35,7 +35,6 @@ export default function AdminDashboard() {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Invalid password");
-      
       setUnlocked(true);
     } catch (err: any) {
       setAuthError(err.message);
