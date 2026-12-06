@@ -6,9 +6,9 @@ import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { Plus, Trash2, Save, ArrowLeft, Lock } from "lucide-react";
 import Link from "next/link";
 
-const GITHUB_OWNER = "Tanishq-Mehta-1";
-const GITHUB_REPO = "Tanishq-Mehta-1.github.io"; // Change to "portfolio" if you don't rename the repo
-const GITHUB_BRANCH = "main";
+const GITHUB_OWNER = process.env.GITHUB_OWNER || "Tanishq-Mehta-1";
+const GITHUB_REPO = process.env.GITHUB_REPO || "portfolio";
+const GITHUB_BRANCH = process.env.GITHUB_BRANCH || "main";
 const JSON_PATH = "my-portfolio/src/data/portfolio.json";
 const PUBLIC_ASSETS_PATH = "my-portfolio/public/projects";
 
@@ -22,11 +22,13 @@ function utf8ToBase64(str: string) {
   return btoa(binary);
 }
 
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin";
+
 export default function AdminDashboard() {
-  const [token, setToken] = useState("");
+  const [token, setToken] = useState(process.env.GITHUB_TOKEN || "");
+  const [password, setPassword] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [authError, setAuthError] = useState("");
-  const [verifying, setVerifying] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>("projects");
   const [data, setData] = useState<any>({
     ...initialData,
@@ -37,27 +39,14 @@ export default function AdminDashboard() {
     type: "idle",
   });
 
-  const handleUnlock = async (e: React.FormEvent) => {
+  const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
-    setVerifying(true);
-    try {
-      const res = await fetch(
-        `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token.trim()}`,
-            Accept: "application/vnd.github+json",
-          },
-        }
-      );
-      if (!res.ok) throw new Error("Invalid token or missing repo access");
-      setUnlocked(true);
-    } catch (err: any) {
-      setAuthError(err.message);
-    } finally {
-      setVerifying(false);
+    if (password !== ADMIN_PASSWORD) {
+      setAuthError("Incorrect password");
+      return;
     }
+    setUnlocked(true);
   };
 
   const handlePublish = async () => {
@@ -142,23 +131,23 @@ export default function AdminDashboard() {
         >
           <div className="flex items-center gap-2 text-sm font-mono text-white">
             <Lock className="w-4 h-4 text-neutral-400" />
-            <span>Admin Access (GitHub Token)</span>
+            <span>Admin Access</span>
           </div>
           <input
             type="password"
-            placeholder="Paste github_pat_... token"
-            value={token}
-            onChange={(e) => setToken(e.target.value)}
+            placeholder="Enter admin password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             className="w-full bg-neutral-900 border border-neutral-800 px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-neutral-600"
             autoFocus
           />
           {authError && <p className="text-xs font-mono text-red-400">{authError}</p>}
           <button
             type="submit"
-            disabled={verifying || !token.trim()}
+            disabled={!password}
             className="w-full bg-neutral-100 text-neutral-950 hover:bg-white disabled:opacity-50 py-2 text-xs font-mono font-medium transition-colors"
           >
-            {verifying ? "Verifying..." : "Unlock Dashboard"}
+            Unlock Dashboard
           </button>
         </form>
       </main>
