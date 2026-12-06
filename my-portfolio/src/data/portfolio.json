@@ -86,7 +86,8 @@
       ],
       "demoUrl": "",
       "repoUrl": "",
-      "featuredInResume": true
+      "featuredInResume": true,
+      "imageUrl": "/projects/1796591214949-wallhaven-ml28zk.jpg"
     },
     {
       "title": "Terrain Generation",
