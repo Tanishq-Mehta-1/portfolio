@@ -1,6 +1,7 @@
 import portfolioData from "@/data/portfolio.json";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { ArrowUpRight } from "lucide-react";
+import { ProjectCards } from "@/components/ProjectCards";
 
 export default function Home() {
   const { profile, news, projects, skills, education } = portfolioData;
@@ -90,62 +91,7 @@ export default function Home() {
           <h2 className="text-xs font-mono uppercase tracking-wider text-neutral-500">
             Selected Engineering Work
           </h2>
-          <div className="grid grid-cols-1 gap-4">
-            {projects.map((project, i) => (
-              <article
-                key={i}
-                className="group border border-neutral-800/80 bg-neutral-900/20 hover:border-neutral-700 p-5 transition-colors"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <h3 className="font-medium text-white">{project.title}</h3>
-                      <span className="text-xs font-mono text-neutral-500">
-                        {project.period}
-                      </span>
-                    </div>
-                    <p className="text-sm text-neutral-400 mt-1.5 leading-relaxed">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-3 shrink-0">
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-mono text-neutral-300 hover:text-white"
-                      >
-                        Demo <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                    {project.repoUrl && (
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-mono text-neutral-300 hover:text-white"
-                      >
-                        Code <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 mt-4">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="text-[11px] font-mono px-2 py-0.5 bg-neutral-900 border border-neutral-800 text-neutral-400"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+         <ProjectCards projects={projects} />
         </section>
 
         {/* Achievements (Auto-appears once populated) */}

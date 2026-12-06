@@ -6,15 +6,29 @@ import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { Plus, Trash2, Save, ArrowLeft, Lock } from "lucide-react";
 import Link from "next/link";
 
+const GITHUB_OWNER = "Tanishq-Mehta-1";
+const GITHUB_REPO = "Tanishq-Mehta-1.github.io"; // Change to "portfolio" if you don't rename the repo
+const GITHUB_BRANCH = "main";
+const JSON_PATH = "my-portfolio/src/data/portfolio.json";
+const PUBLIC_ASSETS_PATH = "my-portfolio/public/projects";
+
 type Tab = "projects" | "news" | "skills" | "experience" | "achievements" | "profile";
 
+// Helper to safely base64-encode UTF-8 strings (handles symbols like –, •, emojis)
+function utf8ToBase64(str: string) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  bytes.forEach((b) => (binary += String.fromCharCode(b)));
+  return btoa(binary);
+}
+
 export default function AdminDashboard() {
-  const [password, setPassword] = useState("");
+  const [token, setToken] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [authError, setAuthError] = useState("");
   const [verifying, setVerifying] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>("projects");
- const [data, setData] = useState<any>({
+  const [data, setData] = useState<any>({
     ...initialData,
     experience: initialData.experience || [],
     achievements: initialData.achievements || [],
@@ -28,13 +42,16 @@ export default function AdminDashboard() {
     setAuthError("");
     setVerifying(true);
     try {
-      const res = await fetch("/api/portfolio", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password, verifyOnly: true }),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Invalid password");
+      const res = await fetch(
+        `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token.trim()}`,
+            Accept: "application/vnd.github+json",
+          },
+        }
+      );
+      if (!res.ok) throw new Error("Invalid token or missing repo access");
       setUnlocked(true);
     } catch (err: any) {
       setAuthError(err.message);
@@ -44,18 +61,75 @@ export default function AdminDashboard() {
   };
 
   const handlePublish = async () => {
-    setStatus({ type: "saving", msg: "Publishing..." });
+    setStatus({ type: "saving", msg: "Committing to GitHub..." });
     try {
-      const res = await fetch("/api/portfolio", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password, data }),
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${JSON_PATH}`;
+      const headers = {
+        Authorization: `Bearer ${token.trim()}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      };
+
+      const getRes = await fetch(`${apiUrl}?ref=${GITHUB_BRANCH}`, { headers });
+      if (!getRes.ok) throw new Error(`Failed to fetch SHA: ${await getRes.text()}`);
+      const { sha } = await getRes.json();
+
+      const formattedJson = JSON.stringify(data, null, 2) + "\n";
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({
+          message: "chore(portfolio): update content via /admin",
+          content: utf8ToBase64(formattedJson),
+          sha,
+          branch: GITHUB_BRANCH,
+        }),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to publish");
-      setStatus({ type: "ok", msg: json.message });
+
+      if (!putRes.ok) throw new Error(`Commit failed: ${await putRes.text()}`);
+      setStatus({
+        type: "ok",
+        msg: "Committed to GitHub! GitHub Actions will deploy your live site in ~45s.",
+      });
     } catch (e: any) {
       setStatus({ type: "err", msg: e.message });
+    }
+  };
+
+  const handleImageUpload = async (file: File, projectIndex: number) => {
+    setStatus({ type: "saving", msg: `Uploading ${file.name}...` });
+    try {
+      const buffer = await file.arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      bytes.forEach((b) => (binary += String.fromCharCode(b)));
+      const base64Content = btoa(binary);
+
+      const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${PUBLIC_ASSETS_PATH}/${safeName}`;
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token.trim()}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: `chore(assets): upload ${safeName}`,
+          content: base64Content,
+          branch: GITHUB_BRANCH,
+        }),
+      });
+
+      if (!putRes.ok) throw new Error(`Upload failed: ${await putRes.text()}`);
+
+      const updated = [...data.projects];
+      updated[projectIndex].imageUrl = `/projects/${safeName}`;
+      setData({ ...data, projects: updated });
+      setStatus({ type: "ok", msg: "Image uploaded! Click Save & Publish to update portfolio.json." });
+    } catch (err: any) {
+      setStatus({ type: "err", msg: err.message });
     }
   };
 
@@ -68,22 +142,20 @@ export default function AdminDashboard() {
         >
           <div className="flex items-center gap-2 text-sm font-mono text-white">
             <Lock className="w-4 h-4 text-neutral-400" />
-            <span>Admin Access</span>
+            <span>Admin Access (GitHub Token)</span>
           </div>
           <input
             type="password"
-            placeholder="Enter ADMIN_PASSWORD"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Paste github_pat_... token"
+            value={token}
+            onChange={(e) => setToken(e.target.value)}
             className="w-full bg-neutral-900 border border-neutral-800 px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-neutral-600"
             autoFocus
           />
-          {authError && (
-            <p className="text-xs font-mono text-red-400">{authError}</p>
-          )}
+          {authError && <p className="text-xs font-mono text-red-400">{authError}</p>}
           <button
             type="submit"
-            disabled={verifying || !password.trim()}
+            disabled={verifying || !token.trim()}
             className="w-full bg-neutral-100 text-neutral-950 hover:bg-white disabled:opacity-50 py-2 text-xs font-mono font-medium transition-colors"
           >
             {verifying ? "Verifying..." : "Unlock Dashboard"}
@@ -95,7 +167,6 @@ export default function AdminDashboard() {
 
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-neutral-200 pb-20">
-      {/* Top Bar */}
       <header className="sticky top-0 z-10 bg-[#0a0a0a]/90 backdrop-blur border-b border-neutral-800">
         <div className="max-w-4xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -136,7 +207,6 @@ export default function AdminDashboard() {
       </header>
 
       <div className="max-w-4xl mx-auto px-6 pt-8 space-y-8">
-        {/* Navigation Tabs */}
         <nav className="flex flex-wrap gap-2 border-b border-neutral-800 pb-4">
           {(["projects", "news", "skills", "experience", "achievements", "profile"] as Tab[]).map(
             (tab) => (
@@ -171,6 +241,7 @@ export default function AdminDashboard() {
                       highlights: ["Action verb + metric + tech for ATS resume."],
                       demoUrl: "",
                       repoUrl: "",
+                      imageUrl: "",
                       featuredInResume: true,
                     },
                     ...data.projects,
@@ -222,7 +293,7 @@ export default function AdminDashboard() {
                     className="bg-neutral-950 border border-neutral-800 px-3 py-2 text-sm text-white"
                   />
                   <input
-                    placeholder="Period (e.g. 10/2026 – Present)"
+                    placeholder="Period"
                     value={proj.period}
                     onChange={(e) => {
                       const updated = [...data.projects];
@@ -251,10 +322,34 @@ export default function AdminDashboard() {
                     }}
                     className="bg-neutral-950 border border-neutral-800 px-3 py-2 text-xs font-mono text-white"
                   />
+                  <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
+                    <input
+                      placeholder="Cover Image URL (or upload a file →)"
+                      value={proj.imageUrl || ""}
+                      onChange={(e) => {
+                        const updated = [...data.projects];
+                        updated[i].imageUrl = e.target.value;
+                        setData({ ...data, projects: updated });
+                      }}
+                      className="flex-1 bg-neutral-950 border border-neutral-800 px-3 py-2 text-xs font-mono text-white"
+                    />
+                    <label className="cursor-pointer bg-neutral-800 hover:bg-neutral-700 px-3 py-2 text-xs font-mono text-neutral-200">
+                      Upload Image
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) handleImageUpload(file, i);
+                        }}
+                      />
+                    </label>
+                  </div>
                 </div>
 
                 <input
-                  placeholder="Tech Stack (comma separated: Go, Concurrency, Linux)"
+                  placeholder="Tech Stack (comma separated)"
                   value={proj.tech.join(", ")}
                   onChange={(e) => {
                     const updated = [...data.projects];
@@ -268,7 +363,7 @@ export default function AdminDashboard() {
                 />
 
                 <input
-                  placeholder="Website Card Summary (1-2 sentences)"
+                  placeholder="Website Card Summary"
                   value={proj.summary}
                   onChange={(e) => {
                     const updated = [...data.projects];
@@ -278,21 +373,17 @@ export default function AdminDashboard() {
                   className="w-full bg-neutral-950 border border-neutral-800 px-3 py-2 text-sm text-neutral-300"
                 />
 
-                <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-neutral-500">
-                    ATS Resume Bullets (one bullet per line)
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={proj.highlights.join("\n")}
-                    onChange={(e) => {
-                      const updated = [...data.projects];
-                      updated[i].highlights = e.target.value.split("\n");
-                      setData({ ...data, projects: updated });
-                    }}
-                    className="w-full bg-neutral-950 border border-neutral-800 p-3 text-xs text-neutral-300 leading-relaxed"
-                  />
-                </div>
+                <textarea
+                  rows={3}
+                  placeholder="ATS Resume Bullets (one per line)"
+                  value={proj.highlights.join("\n")}
+                  onChange={(e) => {
+                    const updated = [...data.projects];
+                    updated[i].highlights = e.target.value.split("\n");
+                    setData({ ...data, projects: updated });
+                  }}
+                  className="w-full bg-neutral-950 border border-neutral-800 p-3 text-xs text-neutral-300 leading-relaxed"
+                />
               </div>
             ))}
           </div>
