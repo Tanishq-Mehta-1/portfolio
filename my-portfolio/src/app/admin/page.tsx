@@ -23,6 +23,7 @@ function utf8ToBase64(str: string) {
 }
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin";
+// const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD 
 
 export default function AdminDashboard() {
   const [token, setToken] = useState(process.env.GITHUB_TOKEN || "");

@@ -4,7 +4,7 @@
   "profile": {
     "name": "Tanishq Mehta",
     "role": "Computer Science @ IIITG",
-    "tagline": "Exploring Systems Engineering and Backend. I also like GPUs",
+    "tagline": "Systems, distributed backends, and GPU compute.",
     "email": "tanishq8mehta20@gmail.com",
     "linkedin": "linkedin.com/in/tanishq-mehta/",
     "github": "github.com/Tanishq-Mehta-1"
@@ -62,7 +62,7 @@
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/SyncPlayer",
       "featuredInResume": true,
-      "imageUrl": "https://github.com/Tanishq-Mehta-1/SyncPlayer/blob/main/images/home.png?raw=true"
+      "imageUrl": "/projects/1796656403546-sync.png"
     },
     {
       "title": "RL-Based Early-Exit Arrhythmia Model",

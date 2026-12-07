@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TM",
+  title: "<Portfolio>",
   description: "Tanishq Mehta — Portfolio",
 };
 
