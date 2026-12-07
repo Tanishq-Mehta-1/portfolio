@@ -106,7 +106,7 @@ export default function Home() {
           <h2 className="text-xl font-mono uppercase tracking-wider text-neutral-500">
             Projects
           </h2>
-          <ProjectCards projects={projects} />
+          <ProjectCards projects={projects.filter((p: any) => p.visible !== false)} />
         </section>
 
         {/* Achievements (Auto-appears once populated) */}

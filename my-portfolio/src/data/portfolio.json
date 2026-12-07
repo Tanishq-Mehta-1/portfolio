@@ -41,7 +41,8 @@
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Pulsar",
       "featuredInResume": true,
-      "imageUrl": "/projects/1796636768999-P_U_L_S___R.png"
+      "imageUrl": "/projects/1796638867351-P_U_L_S___R.png",
+      "visible": true
     },
     {
       "title": "SyncPlayer",
@@ -116,6 +117,45 @@
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Particles",
       "featuredInResume": true,
       "imageUrl": "/projects/1796637013437-4WCovf.gif"
+    },
+    {
+      "title": "Geospatial-Segmentation-UNET",
+      "tech": [
+        "PyTorch",
+        "OpenCV",
+        "Albumentations",
+        "Kornia"
+      ],
+      "period": "02/2026",
+      "summary": "Multi-class satellite land-cover segmentation with U-Net.",
+      "highlights": [
+        "Built a custom U-Net from scratch in PyTorch for 5-class semantic segmentation of 512×512 LandCover.ai satellite imagery.",
+        "Trained with hybrid Dice + weighted CrossEntropy loss and OneCycleLR, achieving 93.01% test accuracy and 0.782 macro F1."
+      ],
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Tanishq-Mehta-1/Geospatial-Segmentation-UNET",
+      "imageUrl": "",
+      "featuredInResume": false,
+      "visible": false
+    },
+    {
+      "title": "LULC-EuroSAT",
+      "tech": [
+        "Python",
+        "PyTorch",
+        "Torchvision"
+      ],
+      "period": "02/2026",
+      "summary": "Satellite land-cover classifier achieving 97.08% accuracy.",
+      "highlights": [
+        "Built a transfer-learning pipeline for 27,000 Sentinel-2 images using ResNet50",
+        "Achieved 97.08% test accuracy through model fine-tuning and optimized training"
+      ],
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Tanishq-Mehta-1/LULC-EUROSAT",
+      "imageUrl": "",
+      "featuredInResume": false,
+      "visible": false
     }
   ],
   "skills": {

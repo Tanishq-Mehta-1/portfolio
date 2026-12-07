@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import initialData from "@/data/portfolio.json";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
-import { Plus, Trash2, Save, ArrowLeft, Lock } from "lucide-react";
+import { Plus, Trash2, Save, ArrowLeft, Lock, ArrowUp, ArrowDown } from "lucide-react";
 import Link from "next/link";
 
 const GITHUB_OWNER = process.env.GITHUB_OWNER || "Tanishq-Mehta-1";
@@ -39,6 +39,18 @@ export default function AdminDashboard() {
     type: "idle",
   });
 
+  const moveItem = (
+    section: "projects" | "experience" | "achievements",
+    index: number,
+    direction: -1 | 1
+  ) => {
+    const list = [...(data[section] || [])];
+    const target = index + direction;
+    if (target < 0 || target >= list.length) return;
+    [list[index], list[target]] = [list[target], list[index]];
+    setData({ ...data, [section]: list });
+  };
+
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
@@ -50,8 +62,19 @@ export default function AdminDashboard() {
   };
 
   const handlePublish = async () => {
-    setStatus({ type: "saving", msg: "Committing to GitHub..." });
+    const isDev = process.env.NODE_ENV === "development";
+    setStatus({ type: "saving", msg: isDev ? "Saving locally..." : "Committing to GitHub..." });
     try {
+      if (isDev) {
+        const res = await fetch("/api/local-save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data }),
+        });
+        if (!res.ok) throw new Error(`Local save failed: ${await res.text()}`);
+        setStatus({ type: "ok", msg: "Saved locally to src/data/portfolio.json!" });
+        return;
+      }
       const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${JSON_PATH}`;
       const headers = {
         Authorization: `Bearer ${token.trim()}`,
@@ -95,6 +118,19 @@ export default function AdminDashboard() {
       const base64Content = btoa(binary);
 
       const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
+      if (process.env.NODE_ENV === "development") {
+        const res = await fetch("/api/local-upload", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ filename: safeName, base64: base64Content }),
+        });
+        if (!res.ok) throw new Error(`Local upload failed: ${await res.text()}`);
+        const updated = [...data.projects];
+        updated[projectIndex].imageUrl = `/projects/${safeName}`;
+        setData({ ...data, projects: updated });
+        setStatus({ type: "ok", msg: "Image saved locally! Click Save & Publish to update portfolio.json." });
+        return;
+      }
       const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${PUBLIC_ASSETS_PATH}/${safeName}`;
 
       const putRes = await fetch(apiUrl, {
@@ -245,29 +281,63 @@ export default function AdminDashboard() {
             {data.projects.map((proj: any, i: number) => (
               <div key={i} className="border border-neutral-800 bg-neutral-900/20 p-5 space-y-4">
                 <div className="flex items-center justify-between gap-4">
-                  <label className="inline-flex items-center gap-2 text-xs font-mono text-neutral-300 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={proj.featuredInResume}
-                      onChange={(e) => {
-                        const updated = [...data.projects];
-                        updated[i].featuredInResume = e.target.checked;
-                        setData({ ...data, projects: updated });
-                      }}
-                    />
-                    Include in ATS Resume PDF
-                  </label>
-                  <button
-                    onClick={() =>
-                      setData({
-                        ...data,
-                        projects: data.projects.filter((_: any, idx: number) => idx !== i),
-                      })
-                    }
-                    className="text-xs font-mono text-red-400 hover:text-red-300 inline-flex items-center gap-1"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" /> Remove
-                  </button>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <label className="inline-flex items-center gap-2 text-xs font-mono text-neutral-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={proj.visible !== false}
+                        onChange={(e) => {
+                          const updated = [...data.projects];
+                          updated[i].visible = e.target.checked;
+                          setData({ ...data, projects: updated });
+                        }}
+                      />
+                      Show on Website
+                    </label>
+                    <label className="inline-flex items-center gap-2 text-xs font-mono text-neutral-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={proj.featuredInResume}
+                        onChange={(e) => {
+                          const updated = [...data.projects];
+                          updated[i].featuredInResume = e.target.checked;
+                          setData({ ...data, projects: updated });
+                        }}
+                      />
+                      Include in ATS Resume PDF
+                    </label>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => moveItem("projects", i, -1)}
+                      disabled={i === 0}
+                      title="Move up"
+                      className="text-neutral-400 hover:text-white disabled:opacity-30 p-1"
+                    >
+                      <ArrowUp className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveItem("projects", i, 1)}
+                      disabled={i === data.projects.length - 1}
+                      title="Move down"
+                      className="text-neutral-400 hover:text-white disabled:opacity-30 p-1"
+                    >
+                      <ArrowDown className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() =>
+                        setData({
+                          ...data,
+                          projects: data.projects.filter((_: any, idx: number) => idx !== i),
+                        })
+                      }
+                      className="text-xs font-mono text-red-400 hover:text-red-300 inline-flex items-center gap-1"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" /> Remove
+                    </button>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -483,7 +553,25 @@ export default function AdminDashboard() {
 
             {(data.experience || []).map((exp: any, i: number) => (
               <div key={i} className="border border-neutral-800 bg-neutral-900/20 p-5 space-y-3">
-                <div className="flex justify-end">
+                <div className="flex justify-end items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => moveItem("experience", i, -1)}
+                    disabled={i === 0}
+                    title="Move up"
+                    className="text-neutral-400 hover:text-white disabled:opacity-30 p-1"
+                  >
+                    <ArrowUp className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => moveItem("experience", i, 1)}
+                    disabled={i === data.experience.length - 1}
+                    title="Move down"
+                    className="text-neutral-400 hover:text-white disabled:opacity-30 p-1"
+                  >
+                    <ArrowDown className="w-3.5 h-3.5" />
+                  </button>
                   <button
                     onClick={() =>
                       setData({
@@ -581,17 +669,37 @@ export default function AdminDashboard() {
                   }}
                   className="flex-1 bg-neutral-950 border border-neutral-800 px-3 py-2 text-sm text-white"
                 />
-                <button
-                  onClick={() =>
-                    setData({
-                      ...data,
-                      achievements: data.achievements.filter((_: any, idx: number) => idx !== i),
-                    })
-                  }
-                  className="text-neutral-500 hover:text-red-400 p-2"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => moveItem("achievements", i, -1)}
+                    disabled={i === 0}
+                    title="Move up"
+                    className="text-neutral-500 hover:text-white disabled:opacity-30 p-2"
+                  >
+                    <ArrowUp className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => moveItem("achievements", i, 1)}
+                    disabled={i === data.achievements.length - 1}
+                    title="Move down"
+                    className="text-neutral-500 hover:text-white disabled:opacity-30 p-2"
+                  >
+                    <ArrowDown className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() =>
+                      setData({
+                        ...data,
+                        achievements: data.achievements.filter((_: any, idx: number) => idx !== i),
+                      })
+                    }
+                    className="text-neutral-500 hover:text-red-400 p-2"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>
