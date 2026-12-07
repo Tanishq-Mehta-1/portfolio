@@ -113,7 +113,7 @@
         "Built a real-time particle simulator rendering 30,000 particles at 60 FPS using GPU instancing",
         "Implemented grid-based spatial partitioning for collision detection and used RenderDoc for GPU profiling and optimization"
       ],
-      "demoUrl": "https://your-live-demo-link.com",
+      "demoUrl": "https://tanishq-mehta-1.github.io/particles_demo/src/index.html",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Particles",
       "featuredInResume": true,
       "imageUrl": "/projects/1796637013437-4WCovf.gif"
