@@ -22,7 +22,7 @@ function utf8ToBase64(str: string) {
   return btoa(binary);
 }
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 // const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD 
 
 export default function AdminDashboard() {
