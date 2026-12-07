@@ -3,22 +3,13 @@
   "achievements": [],
   "profile": {
     "name": "Tanishq Mehta",
-    "role": "Systems Software Engineer, Software Developer, ML Engineer",
-    "tagline": "Building high-performance concurrent systems in Go, GPU-accelerated engines in C++/OpenGL, and efficient Edge-AI models.",
+    "role": "Computer Science @ IIITG",
+    "tagline": "Exploring Systems Engineering and Backend. I also like GPUs",
     "email": "tanishq8mehta20@gmail.com",
     "linkedin": "linkedin.com/in/tanishq-mehta/",
     "github": "github.com/Tanishq-Mehta-1"
   },
-  "news": [
-    {
-      "date": "10/2026",
-      "content": "Started building Pulsar, a high-performance CLI lossless file archiver in Go hitting 469 MB/s compression."
-    },
-    {
-      "date": "08/2026",
-      "content": "Shipped SyncPlayer, a peer-to-peer WebRTC synchronized audio player."
-    }
-  ],
+  "news": [],
   "education": [
     {
       "institution": "Indian Institute of Information Technology Guwahati",
@@ -50,7 +41,7 @@
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Pulsar",
       "featuredInResume": true,
-      "imageUrl": ""
+      "imageUrl": "/projects/1796636768999-P_U_L_S___R.png"
     },
     {
       "title": "SyncPlayer",
@@ -69,7 +60,8 @@
       ],
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/SyncPlayer",
-      "featuredInResume": true
+      "featuredInResume": true,
+      "imageUrl": "https://github.com/Tanishq-Mehta-1/SyncPlayer/blob/main/images/home.png?raw=true"
     },
     {
       "title": "RL-Based Early-Exit Arrhythmia Model",
@@ -122,7 +114,8 @@
       ],
       "demoUrl": "https://your-live-demo-link.com",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Particles",
-      "featuredInResume": true
+      "featuredInResume": true,
+      "imageUrl": "/projects/1796637013437-4WCovf.gif"
     }
   ],
   "skills": {
