@@ -26,13 +26,35 @@
   ],
   "projects": [
     {
+      "title": "Veil",
+      "tech": [
+        "TypeScript",
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "period": "12/2026 – Present",
+      "summary": "Browser extension with client-side encrypted vault storage, account authentication, and recovery",
+      "highlights": [
+        "Built a Chromium extension and Spring Boot API for encrypted credential storage.",
+        "Implemented client-side encryption, recovery-key access, and encrypted export and restore.",
+        "Added PostgreSQL persistence, Docker staging configuration, and CI checks."
+      ],
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Tanishq-Mehta-1/Veil",
+      "imageUrl": "",
+      "featuredInResume": true
+    },
+    {
       "title": "Pulsar",
       "tech": [
         "Go",
         "Concurrency",
         "Systems Programming"
       ],
-      "period": "10/2026 – Present",
+      "period": "10/2026 – 12/2026",
       "summary": "High-performance CLI lossless file archiver in Go with custom V1/V2 binary formats, hitting 469 MB/s compression.",
       "highlights": [
         "Built a high-performance CLI lossless file archiver in Go featuring custom binary archive formats (V1/V2), chunked Zstandard and DEFLATE compression, metadata serialization, and CRC-32 integrity verification",
