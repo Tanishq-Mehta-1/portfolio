@@ -5,7 +5,7 @@ import initialData from "@/data/portfolio.json";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { Plus, Trash2, Save, ArrowLeft, Lock, ArrowUp, ArrowDown } from "lucide-react";
 import Link from "next/link";
-import { getSkillsWithProjectTech } from "@/lib/projectSkills";
+import { getProjectTechTags, getSkillsWithProjectTech } from "@/lib/projectSkills";
 
 const GITHUB_OWNER = process.env.GITHUB_OWNER || "Tanishq-Mehta-1";
 const GITHUB_REPO = process.env.GITHUB_REPO || "portfolio";
@@ -33,8 +33,16 @@ export default function AdminDashboard() {
     experience: initialData.experience || [],
     achievements: initialData.achievements || [],
   });
-  const technicalSkills = getSkillsWithProjectTech(data.skills, data.projects);
-  const projectTech = [...new Set(data.projects.flatMap((project: any) => project.tech || []))];
+  const projectSkillExclusions = data.projectSkillExclusions || [];
+  const excludedProjectTech = new Set(
+    projectSkillExclusions.map((skill: string) => skill.trim().toLowerCase())
+  );
+  const technicalSkills = getSkillsWithProjectTech(
+    data.skills,
+    data.projects,
+    projectSkillExclusions
+  );
+  const projectTech = getProjectTechTags(data.projects);
   const [status, setStatus] = useState<{ type: "idle" | "saving" | "ok" | "err"; msg?: string }>({
     type: "idle",
   });
@@ -516,8 +524,8 @@ export default function AdminDashboard() {
         {activeTab === "skills" && (
           <div className="space-y-4">
             <p className="text-xs text-neutral-400">
-              Skills listed in project Tech Stack fields are included automatically on the site and resume,
-              and disappear when no remaining project uses them.
+              Pre-added skills stay in the stack. Project tags are included by default; use these checkboxes
+              to hide any from the site and resume. New project tags are included automatically.
             </p>
             {Object.entries(data.skills).map(([category, items]: [string, any]) => (
               <div key={category} className="space-y-1.5">
@@ -540,11 +548,40 @@ export default function AdminDashboard() {
                 />
               </div>
             ))}
-            <div className="space-y-1.5 border-t border-neutral-800 pt-4">
-              <label className="text-xs font-mono text-neutral-400">Auto-synced from projects</label>
-              <p className="text-sm text-neutral-300">
-                {projectTech.length > 0 ? projectTech.join(" · ") : "No project tech tags yet."}
-              </p>
+            <div className="space-y-3 border-t border-neutral-800 pt-4">
+              <label className="text-xs font-mono text-neutral-400">
+                Project tags included in Technical Stack and resume
+              </label>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {projectTech.map((skill) => {
+                  const normalizedSkill = skill.trim().toLowerCase();
+                  const included = !excludedProjectTech.has(normalizedSkill);
+
+                  return (
+                    <label
+                      key={normalizedSkill}
+                      className="flex items-center gap-2 border border-neutral-800 bg-neutral-950 px-3 py-2 text-sm text-neutral-300"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={included}
+                        onChange={(event) => {
+                          const exclusions = new Map<string, string>(
+                            projectSkillExclusions.map((item: string) => [item.toLowerCase(), item])
+                          );
+                          if (event.target.checked) exclusions.delete(normalizedSkill);
+                          else exclusions.set(normalizedSkill, skill);
+                          setData({ ...data, projectSkillExclusions: [...exclusions.values()] });
+                        }}
+                      />
+                      {skill}
+                    </label>
+                  );
+                })}
+                {projectTech.length === 0 && (
+                  <p className="text-sm text-neutral-500">Add tech tags to a project to manage them here.</p>
+                )}
+              </div>
               <p className="text-xs text-neutral-500">
                 Current combined stack: {Object.values(technicalSkills).flat().join(" · ")}
               </p>

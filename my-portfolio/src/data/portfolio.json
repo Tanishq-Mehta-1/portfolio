@@ -195,8 +195,7 @@
     "Systems / Technologies": [
       "Multithreading",
       "GPU Programming",
-      "REST APIs",
-      "Binary File Formats"
+      "REST APIs"
     ],
     "Developer Tools": [
       "Git",
@@ -215,5 +214,14 @@
       "Computer Networks",
       "Parallel Computing"
     ]
-  }
+  },
+  "projectSkillExclusions": [
+    "GitHub Actions",
+    "Edge-AI",
+    "Systems Programming",
+    "PostgreSQL",
+    "Albumentations",
+    "Kornia",
+    "Torchvision"
+  ]
 }

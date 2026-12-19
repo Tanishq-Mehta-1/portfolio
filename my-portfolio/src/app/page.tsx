@@ -9,7 +9,11 @@ import { getSkillsWithProjectTech } from "@/lib/projectSkills";
 
 export default function Home() {
     const { profile, news, projects, skills, education } = portfolioData;
-    const technicalSkills = getSkillsWithProjectTech(skills, projects);
+    const technicalSkills = getSkillsWithProjectTech(
+        skills,
+        projects,
+        portfolioData.projectSkillExclusions
+    );
 
     return (
         <main className="min-h-screen bg-[#0a0a0a] text-neutral-200 selection:bg-neutral-200 selection:text-neutral-950">

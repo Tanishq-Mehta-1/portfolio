@@ -56,24 +56,33 @@ function normalizeSkill(skill: string) {
   return skill.trim().toLowerCase();
 }
 
+export function getProjectTechTags(projects: ProjectWithTech[]) {
+  const tags = new Map<string, string>();
+  for (const skill of projects.flatMap((project) => project.tech || [])) {
+    const trimmedSkill = skill.trim();
+    const normalizedSkill = normalizeSkill(trimmedSkill);
+    if (normalizedSkill && !tags.has(normalizedSkill)) {
+      tags.set(normalizedSkill, trimmedSkill);
+    }
+  }
+  return [...tags.values()];
+}
+
 export function getSkillsWithProjectTech(
   skills: SkillsByCategory,
-  projects: ProjectWithTech[]
+  projects: ProjectWithTech[],
+  excludedProjectTech: string[] = []
 ): SkillsByCategory {
   const combined = Object.fromEntries(
     Object.entries(skills).map(([category, items]) => [category, [...items]])
   ) as SkillsByCategory;
 
-  const projectTech = new Map<string, string>();
-  for (const skill of projects.flatMap((project) => project.tech || [])) {
-    const trimmedSkill = skill.trim();
-    const normalizedSkill = normalizeSkill(trimmedSkill);
-    if (normalizedSkill && !projectTech.has(normalizedSkill)) {
-      projectTech.set(normalizedSkill, trimmedSkill);
-    }
-  }
+  const excluded = new Set(excludedProjectTech.map(normalizeSkill));
 
-  for (const [normalizedSkill, skill] of projectTech) {
+  for (const skill of getProjectTechTags(projects)) {
+    const normalizedSkill = normalizeSkill(skill);
+    if (excluded.has(normalizedSkill)) continue;
+
     const existingCategory = Object.entries(combined).find(([, items]) =>
       items.some((item) => normalizeSkill(item) === normalizedSkill)
     )?.[0];

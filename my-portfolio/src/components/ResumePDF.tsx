@@ -102,7 +102,11 @@ export const ResumePDF = ({ data = portfolioData }: { data?: PortfolioData }) =>
   const resumeProjects = data.projects.filter((p) => p.featuredInResume);
   const experience = data.experience || [];
   const achievements = data.achievements || [];
-  const technicalSkills = getSkillsWithProjectTech(data.skills, data.projects);
+  const technicalSkills = getSkillsWithProjectTech(
+    data.skills,
+    data.projects,
+    data.projectSkillExclusions
+  );
 
   return (
     <Document title={`${data.profile.name} - Resume`}>
