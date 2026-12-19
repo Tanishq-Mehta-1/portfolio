@@ -34,8 +34,9 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
-          GITHUB_TOKEN: ${{secrets.GHUB_TOKEN}}
+          GITHUB_OWNER: Tanishq-Mehta-1
+          GITHUB_REPO: portfolio
+          GITHUB_BRANCH: main
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

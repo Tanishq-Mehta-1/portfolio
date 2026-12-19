@@ -5,6 +5,7 @@ import initialData from "@/data/portfolio.json";
 import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { Plus, Trash2, Save, ArrowLeft, Lock, ArrowUp, ArrowDown } from "lucide-react";
 import Link from "next/link";
+import { getSkillsWithProjectTech } from "@/lib/projectSkills";
 
 const GITHUB_OWNER = process.env.GITHUB_OWNER || "Tanishq-Mehta-1";
 const GITHUB_REPO = process.env.GITHUB_REPO || "portfolio";
@@ -22,12 +23,8 @@ function utf8ToBase64(str: string) {
   return btoa(binary);
 }
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
-// const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD 
-
 export default function AdminDashboard() {
-  const [token, setToken] = useState(process.env.GITHUB_TOKEN || "");
-  const [password, setPassword] = useState("");
+  const [token, setToken] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [authError, setAuthError] = useState("");
   const [activeTab, setActiveTab] = useState<Tab>("projects");
@@ -36,6 +33,8 @@ export default function AdminDashboard() {
     experience: initialData.experience || [],
     achievements: initialData.achievements || [],
   });
+  const technicalSkills = getSkillsWithProjectTech(data.skills, data.projects);
+  const projectTech = [...new Set(data.projects.flatMap((project: any) => project.tech || []))];
   const [status, setStatus] = useState<{ type: "idle" | "saving" | "ok" | "err"; msg?: string }>({
     type: "idle",
   });
@@ -55,8 +54,8 @@ export default function AdminDashboard() {
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
-    if (password !== ADMIN_PASSWORD) {
-      setAuthError("Incorrect password");
+    if (process.env.NODE_ENV !== "development" && !token.trim()) {
+      setAuthError("Enter a GitHub token to publish portfolio updates.");
       return;
     }
     setUnlocked(true);
@@ -170,21 +169,33 @@ export default function AdminDashboard() {
             <Lock className="w-4 h-4 text-neutral-400" />
             <span>Admin Access</span>
           </div>
-          <input
-            type="password"
-            placeholder="Enter admin password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-neutral-900 border border-neutral-800 px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-neutral-600"
-            autoFocus
-          />
+          {process.env.NODE_ENV === "development" ? (
+            <p className="text-xs text-neutral-400">
+              Local development saves directly to the portfolio file; no GitHub token is needed.
+            </p>
+          ) : (
+            <>
+              <input
+                type="password"
+                placeholder="GitHub token with repository Contents write access"
+                value={token}
+                onChange={(e) => setToken(e.target.value)}
+                className="w-full bg-neutral-900 border border-neutral-800 px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-neutral-600"
+                autoComplete="off"
+                autoFocus
+              />
+              <p className="text-xs text-neutral-500">
+                The token stays in this browser session and is used only for GitHub changes from this admin page.
+              </p>
+            </>
+          )}
           {authError && <p className="text-xs font-mono text-red-400">{authError}</p>}
           <button
             type="submit"
-            disabled={!password}
+            disabled={process.env.NODE_ENV !== "development" && !token.trim()}
             className="w-full bg-neutral-100 text-neutral-950 hover:bg-white disabled:opacity-50 py-2 text-xs font-mono font-medium transition-colors"
           >
-            Unlock Dashboard
+            Open Dashboard
           </button>
         </form>
       </main>
@@ -504,6 +515,10 @@ export default function AdminDashboard() {
         {/* SKILLS TAB */}
         {activeTab === "skills" && (
           <div className="space-y-4">
+            <p className="text-xs text-neutral-400">
+              Skills listed in project Tech Stack fields are included automatically on the site and resume,
+              and disappear when no remaining project uses them.
+            </p>
             {Object.entries(data.skills).map(([category, items]: [string, any]) => (
               <div key={category} className="space-y-1.5">
                 <label className="text-xs font-mono text-neutral-400">{category}</label>
@@ -525,6 +540,15 @@ export default function AdminDashboard() {
                 />
               </div>
             ))}
+            <div className="space-y-1.5 border-t border-neutral-800 pt-4">
+              <label className="text-xs font-mono text-neutral-400">Auto-synced from projects</label>
+              <p className="text-sm text-neutral-300">
+                {projectTech.length > 0 ? projectTech.join(" · ") : "No project tech tags yet."}
+              </p>
+              <p className="text-xs text-neutral-500">
+                Current combined stack: {Object.values(technicalSkills).flat().join(" · ")}
+              </p>
+            </div>
           </div>
         )}
 

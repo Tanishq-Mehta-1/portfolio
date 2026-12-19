@@ -5,9 +5,11 @@ import { ResumeDownloadButton } from "@/components/ResumeDownloadButton";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectCards } from "@/components/ProjectCards";
 import { AdminTrigger } from "@/components/AdminTrigger";
+import { getSkillsWithProjectTech } from "@/lib/projectSkills";
 
 export default function Home() {
     const { profile, news, projects, skills, education } = portfolioData;
+    const technicalSkills = getSkillsWithProjectTech(skills, projects);
 
     return (
         <main className="min-h-screen bg-[#0a0a0a] text-neutral-200 selection:bg-neutral-200 selection:text-neutral-950">
@@ -155,17 +157,19 @@ export default function Home() {
                     <div className="space-y-2.5 text-sm">
                         {[
                             { label: "Languages", key: "Languages" },
-                            { label: "Frameworks", key: "Frameworks / Libraries" },
+                            { label: "Frameworks / Libraries", key: "Frameworks / Libraries" },
+                            { label: "Systems / Technologies", key: "Systems / Technologies" },
                             { label: "Developer Tools", key: "Developer Tools" },
+                            { label: "Core Concepts", key: "Core Concepts" },
                         ]
-                            .filter(({ key }) => Array.isArray((skills as Record<string, string[]>)[key]))
+                            .filter(({ key }) => Array.isArray(technicalSkills[key]))
                             .map(({ label, key }) => (
                                 <div key={key} className="flex flex-col sm:flex-row sm:gap-4">
                                     <span className="font-mono text-xs text-neutral-500 sm:w-44 shrink-0 pt-0.5">
                                         {label}
                                     </span>
                                     <span className="text-neutral-300">
-                                        {(skills as Record<string, string[]>)[key].join(" · ")}
+                                        {technicalSkills[key].join(" · ")}
                                     </span>
                                 </div>
                             ))}

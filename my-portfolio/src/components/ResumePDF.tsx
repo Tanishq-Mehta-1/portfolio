@@ -10,6 +10,7 @@ import {
   Link,
 } from "@react-pdf/renderer";
 import portfolioData from "@/data/portfolio.json";
+import { getSkillsWithProjectTech } from "@/lib/projectSkills";
 
 const styles = StyleSheet.create({
   page: {
@@ -101,6 +102,7 @@ export const ResumePDF = ({ data = portfolioData }: { data?: PortfolioData }) =>
   const resumeProjects = data.projects.filter((p) => p.featuredInResume);
   const experience = data.experience || [];
   const achievements = data.achievements || [];
+  const technicalSkills = getSkillsWithProjectTech(data.skills, data.projects);
 
   return (
     <Document title={`${data.profile.name} - Resume`}>
@@ -220,7 +222,7 @@ export const ResumePDF = ({ data = portfolioData }: { data?: PortfolioData }) =>
         {/* Technical Skills */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Technical Skills</Text>
-          {Object.entries(data.skills).map(([category, items]) => (
+          {Object.entries(technicalSkills).map(([category, items]) => (
             <View key={category} style={styles.skillRow}>
               <Text>
                 <Text style={styles.bold}>{category}: </Text>

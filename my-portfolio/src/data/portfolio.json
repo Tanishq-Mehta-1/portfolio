@@ -183,31 +183,18 @@
   "skills": {
     "Languages": [
       "C",
-      "C++",
-      "Go",
-      "Python",
-      "Java",
       "SQL",
-      "JavaScript",
-      "TypeScript"
+      "JavaScript"
     ],
     "Frameworks / Libraries": [
-      "OpenGL",
-      "GLSL",
-      "PyTorch",
       "Scikit-Learn",
       "NumPy",
       "Pandas",
-      "React",
-      "ImGui",
-      "Node.js"
+      "ImGui"
     ],
     "Systems / Technologies": [
-      "Concurrency",
       "Multithreading",
       "GPU Programming",
-      "WebRTC",
-      "Socket.io",
       "REST APIs",
       "Binary File Formats"
     ],
