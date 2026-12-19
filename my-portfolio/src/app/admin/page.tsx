@@ -25,6 +25,7 @@ function utf8ToBase64(str: string) {
 
 export default function AdminDashboard() {
   const [token, setToken] = useState("");
+  const [password, setPassword] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [authError, setAuthError] = useState("");
   const [activeTab, setActiveTab] = useState<Tab>("projects");
@@ -59,14 +60,47 @@ export default function AdminDashboard() {
     setData({ ...data, [section]: list });
   };
 
-  const handleUnlock = (e: React.FormEvent) => {
+  const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
-    if (process.env.NODE_ENV !== "development" && !token.trim()) {
-      setAuthError("Enter a GitHub token to publish portfolio updates.");
+    const vault = process.env.ADMIN_VAULT;
+    if (!vault) {
+      setAuthError("Admin credentials are not configured for this build.");
       return;
     }
-    setUnlocked(true);
+    try {
+      const [saltBase64, ivBase64, encryptedBase64] = vault.split(".");
+      const decode = (value: string) => Uint8Array.from(atob(value), (character) => character.charCodeAt(0));
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: decode(saltBase64), iterations: 310_000, hash: "SHA-256" },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const decrypted = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: decode(ivBase64) },
+        key,
+        decode(encryptedBase64)
+      );
+      const credentials = JSON.parse(new TextDecoder().decode(decrypted)) as { token?: string };
+      if (process.env.NODE_ENV !== "development" && !credentials.token?.trim()) {
+        setAuthError("GitHub token is missing from the deployment configuration.");
+        return;
+      }
+      setToken(credentials.token || "");
+      setPassword("");
+      setUnlocked(true);
+    } catch {
+      setAuthError("Incorrect password.");
+    }
   };
 
   const handlePublish = async () => {
@@ -91,6 +125,9 @@ export default function AdminDashboard() {
       };
 
       const getRes = await fetch(`${apiUrl}?ref=${GITHUB_BRANCH}`, { headers });
+      if (getRes.status === 401) {
+        throw new Error("GitHub rejected the publishing token (401). Update the GHUB_TOKEN repository secret and redeploy.");
+      }
       if (!getRes.ok) throw new Error(`Failed to fetch SHA: ${await getRes.text()}`);
       const { sha } = await getRes.json();
 
@@ -177,33 +214,22 @@ export default function AdminDashboard() {
             <Lock className="w-4 h-4 text-neutral-400" />
             <span>Admin Access</span>
           </div>
-          {process.env.NODE_ENV === "development" ? (
-            <p className="text-xs text-neutral-400">
-              Local development saves directly to the portfolio file; no GitHub token is needed.
-            </p>
-          ) : (
-            <>
-              <input
-                type="password"
-                placeholder="GitHub token with repository Contents write access"
-                value={token}
-                onChange={(e) => setToken(e.target.value)}
-                className="w-full bg-neutral-900 border border-neutral-800 px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-neutral-600"
-                autoComplete="off"
-                autoFocus
-              />
-              <p className="text-xs text-neutral-500">
-                The token stays in this browser session and is used only for GitHub changes from this admin page.
-              </p>
-            </>
-          )}
+          <input
+            type="password"
+            placeholder="Enter admin password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full bg-neutral-900 border border-neutral-800 px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-neutral-600"
+            autoComplete="current-password"
+            autoFocus
+          />
           {authError && <p className="text-xs font-mono text-red-400">{authError}</p>}
           <button
             type="submit"
-            disabled={process.env.NODE_ENV !== "development" && !token.trim()}
+            disabled={!password}
             className="w-full bg-neutral-100 text-neutral-950 hover:bg-white disabled:opacity-50 py-2 text-xs font-mono font-medium transition-colors"
           >
-            Open Dashboard
+            Unlock Dashboard
           </button>
         </form>
       </main>
