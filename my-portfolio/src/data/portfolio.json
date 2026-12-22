@@ -26,6 +26,25 @@
   ],
   "projects": [
     {
+      "title": "Pulsar",
+      "tech": [
+        "Go",
+        "Concurrency",
+        "Systems Programming"
+      ],
+      "period": "10/2026 – 12/2026",
+      "summary": "High-performance CLI lossless file archiver in Go with custom V1/V2 binary formats, hitting 469 MB/s compression.",
+      "highlights": [
+        "Built a high-performance CLI lossless file archiver in Go featuring custom binary archive formats (V1/V2), chunked Zstandard and DEFLATE compression, metadata serialization, and CRC-32 integrity verification",
+        "Engineered concurrent worker pipelines for parallel compression and extraction; benchmarked on cold-cache datasets, achieving up to 469 MB/s compression (3.3x faster than tar + pigz) and 1,634 MB/s extraction (1.8x faster than tar + zstd)"
+      ],
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Tanishq-Mehta-1/Pulsar",
+      "featuredInResume": true,
+      "imageUrl": "/projects/1796638867351-P_U_L_S___R.png",
+      "visible": true
+    },
+    {
       "title": "Veil",
       "tech": [
         "TypeScript",
@@ -46,25 +65,6 @@
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Veil",
       "imageUrl": "/projects/1797679038328-veil_banner_portfolio.png",
       "featuredInResume": true
-    },
-    {
-      "title": "Pulsar",
-      "tech": [
-        "Go",
-        "Concurrency",
-        "Systems Programming"
-      ],
-      "period": "10/2026 – 12/2026",
-      "summary": "High-performance CLI lossless file archiver in Go with custom V1/V2 binary formats, hitting 469 MB/s compression.",
-      "highlights": [
-        "Built a high-performance CLI lossless file archiver in Go featuring custom binary archive formats (V1/V2), chunked Zstandard and DEFLATE compression, metadata serialization, and CRC-32 integrity verification",
-        "Engineered concurrent worker pipelines for parallel compression and extraction; benchmarked on cold-cache datasets, achieving up to 469 MB/s compression (3.3x faster than tar + pigz) and 1,634 MB/s extraction (1.8x faster than tar + zstd)"
-      ],
-      "demoUrl": "",
-      "repoUrl": "https://github.com/Tanishq-Mehta-1/Pulsar",
-      "featuredInResume": true,
-      "imageUrl": "/projects/1796638867351-P_U_L_S___R.png",
-      "visible": true
     },
     {
       "title": "SyncPlayer",
