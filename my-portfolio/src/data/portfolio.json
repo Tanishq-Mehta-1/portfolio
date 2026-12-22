@@ -157,7 +157,7 @@
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Geospatial-Segmentation-UNET",
       "imageUrl": "",
-      "featuredInResume": false,
+      "featuredInResume": true,
       "visible": false
     },
     {
@@ -176,7 +176,7 @@
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/LULC-EUROSAT",
       "imageUrl": "",
-      "featuredInResume": false,
+      "featuredInResume": true,
       "visible": false
     }
   ],
