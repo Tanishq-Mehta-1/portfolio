@@ -26,6 +26,29 @@
   ],
   "projects": [
     {
+      "title": "Sift",
+      "tech": [
+        "Python",
+        "JavaScript",
+        "PostgreSQL",
+        "GitHub Actions",
+        "OpenRouter",
+        "Pydantic",
+        "Neon",
+        "Render"
+      ],
+      "period": "12/2026 – 12/2026",
+      "summary": "Personalized daily tech-news feed that filters multiple RSS/Atom sources into a concise digest.",
+      "highlights": [
+        "Built a Python pipeline that aggregates multiple configurable sources, de-duplicates stories, screens for premium access, and produces structured OpenRouter decisions",
+        "stored digests in Neon PostgreSQL and served them through a token-gated web app."
+      ],
+      "demoUrl": "https://sift-tanishq.onrender.com",
+      "repoUrl": "https://github.com/Tanishq-Mehta-1/Sift",
+      "imageUrl": "",
+      "featuredInResume": true
+    },
+    {
       "title": "Pulsar",
       "tech": [
         "Go",
@@ -157,7 +180,7 @@
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Geospatial-Segmentation-UNET",
       "imageUrl": "",
-      "featuredInResume": true,
+      "featuredInResume": false,
       "visible": false
     },
     {
@@ -176,7 +199,7 @@
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/LULC-EUROSAT",
       "imageUrl": "",
-      "featuredInResume": true,
+      "featuredInResume": false,
       "visible": false
     }
   ],
