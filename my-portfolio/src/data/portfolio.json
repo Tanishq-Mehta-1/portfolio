@@ -77,7 +77,7 @@
         "Docker",
         "GitHub Actions"
       ],
-      "period": "12/2026 – Present",
+      "period": "12/2026 – 12/2026",
       "summary": "Browser extension with client-side encrypted vault storage, account authentication, and recovery",
       "highlights": [
         "Built a Chromium extension and Spring Boot API for encrypted credential storage.",
