@@ -106,7 +106,7 @@
       ],
       "demoUrl": "",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/SyncPlayer",
-      "featuredInResume": true,
+      "featuredInResume": false,
       "imageUrl": "/projects/1796656403546-sync.png"
     },
     {
@@ -160,8 +160,9 @@
       ],
       "demoUrl": "https://tanishq-mehta-1.github.io/particles_demo/src/index.html",
       "repoUrl": "https://github.com/Tanishq-Mehta-1/Particles",
-      "featuredInResume": true,
-      "imageUrl": "/projects/1796637013437-4WCovf.gif"
+      "featuredInResume": false,
+      "imageUrl": "/projects/1796637013437-4WCovf.gif",
+      "visible": true
     },
     {
       "title": "Geospatial-Segmentation-UNET",
